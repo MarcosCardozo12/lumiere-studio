@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LUMIÈRE — Studio de Belleza</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  /* ========== RESET & VARIABLES ========== */
+  *, *::before, *::after { margin:0; padding:0; box-firing:border-box; box-sizing:border-box; }
+
+  :root {
+    --bg-deep:    #0a0a0a;
+    --bg-card:    #141414;
+    --bg-hover:   #1a1a1a;
+    --gold:       #c9a84c;
+    --gold-light: #e2c97e;
+    --gold-dim:   #8a7234;
+    --text-main:  #f0ece4;
+    --text-muted: #8a8578;
+    --text-dim:   #555;
+    --radius:     12px;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body:   'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg-deep);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-weight: 300;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ========== NOISE OVERLAY ========== */
+  body::after {
+    content:'';
+    position:fixed; inset:0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:9999; opacity:.5;
+  }
+
+  /* ========== NAV ========== */
+  nav {
+    position: fixed; top:0; width:100%; z-index:100;
+    padding: 22px 48px;
+    display: flex; justify-content:space-between; align-items:center;
+    background: linear-gradient(180deg, rgba(10,10,10,.95) 0%, transparent 100%);
+    transition: background .4s;
+  }
+  nav.scrolled { background: rgba(10,10,10,.92); backdrop-filter:blur(12px); }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.6rem; letter-spacing: .35em;
+    color: var(--gold); text-decoration:none;
+    font-weight: 300;
+  }
+  .nav-links { display:flex; gap:32px; list-style:none; }
+  .nav-links a {
+    color: var(--text-muted); text-decoration:none;
+    font-size:.78rem; letter-spacing:.18em; text-transform:uppercase;
+    transition: color .3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ========== HERO ========== */
+  .hero {
+    position: relative;
+    height: 100vh; min-height:600px;
+    display: flex; flex-direction:column;
+    justify-content:center; align-items:center;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero-bg {
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,.04) 0%, transparent 60%),
+      linear-gradient(180deg, #0a0a0a 0%, #111 50%, #0a0a0a 100%);
+  }
+  .hero-line {
+    position:absolute; width:1px; height:200px;
+    background: linear-gradient(180deg, transparent, var(--gold-dim), transparent);
+    left:50%; top:10%; transform:translateX(-50%);
+    animation: linePulse 3s ease-in-out infinite;
+  }
+  @keyframes linePulse {
+    0%,100% { opacity:.3; transform:translateX(-50%) scaleY(.8); }
+    50%      { opacity:.7; transform:translateX(-50%) scaleY(1); }
+  }
+  .hero-content { position:relative; z-index:2; }
+  .hero-tag {
+    display:inline-block;
+    font-size:.7rem; letter-spacing:.4em; text-transform:uppercase;
+    color: var(--gold); margin-bottom:28px;
+    border-bottom:1px solid var(--gold-dim); padding-bottom:8px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 8vw, 6.5rem);
+    font-weight: 300; line-height:1.05;
+    color: var(--text-main);
+    letter-spacing: .06em;
+    animation: fadeUp .9s ease both;
+  }
+  .hero h1 em { font-style:italic; color: var(--gold); }
+  .hero-sub {
+    margin-top:24px; font-size:.88rem;
+    color: var(--text-muted); letter-spacing:.12em;
+    animation: fadeUp .9s .15s ease both;
+  }
+  .hero-cta {
+    margin-top:44px;
+    animation: fadeUp .9s .3s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(28px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ========== BUTTONS ========== */
+  .btn-gold {
+    display:inline-block;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    color:#0a0a0a; text-decoration:none;
+    padding:14px 38px; border-radius:2px;
+    font-family:var(--font-body); font-size:.72rem;
+    letter-spacing:.25em; text-transform:uppercase; font-weight:500;
+    border:none; cursor:pointer;
+    transition: box-shadow .3s, transform .2s;
+  }
+  .btn-gold:hover {
+    box-shadow: 0 0 28px rgba(201,168,76,.35);
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    display:inline-block;
+    border:1px solid var(--gold-dim);
+    color: var(--gold); text-decoration:none;
+    padding:13px 36px; border-radius:2px;
+    font-family:var(--font-body); font-size:.72rem;
+    letter-spacing:.25em; text-transform:uppercase; font-weight:400;
+    background:transparent; cursor:pointer;
+    transition: background .3s, color .3s, box-shadow .3s;
+  }
+  .btn-outline:hover {
+    background: rgba(201,168,76,.08);
+    box-shadow: 0 0 20px rgba(201,168,76,.15);
+  }
+
+  /* ========== SECTION SHARED ========== */
+  section { padding: 110px 48px; }
+  .section-label {
+    font-size:.68rem; letter-spacing:.4em; text-transform:uppercase;
+    color: var(--gold); text-align:center; margin-bottom:12px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight:300; text-align:center;
+    color: var(--text-main); letter-spacing:.04em;
+    margin-bottom:60px;
+  }
+  .section-title .line {
+    display:block; width:48px; height:1px;
+    background:var(--gold); margin:18px auto 0;
+  }
+
+  /* ========== SERVICES (used in booking) ========== */
+  .services-strip {
+    display:flex; justify-content:center; gap:24px; flex-wrap:wrap;
+    margin-bottom:80px;
+  }
+  .svc-card {
+    background:var(--bg-card); border:1px solid #222;
+    border-radius:var(--radius); padding:36px 28px;
+    text-align:center; width:220px;
+    transition: border-color .3s, transform .3s;
+    cursor:default;
+  }
+  .svc-card:hover { border-color:var(--gold-dim); transform:translateY(-4px); }
+  .svc-icon { font-size:2rem; margin-bottom:14px; }
+  .svc-card h3 {
+    font-family:var(--font-display); font-size:1.25rem;
+    font-weight:400; margin-bottom:8px; color:var(--text-main);
+  }
+  .svc-card p { font-size:.78rem; color:var(--text-muted); }
+
+  /* ========== GALLERY ========== */
+  .gallery-grid {
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    max-width: 1100px; margin:0 auto;
+  }
+  .gallery-item {
+    position:relative; overflow:hidden;
+    border-radius:4px; aspect-ratio:1;
+    background:var(--bg-card);
+    cursor:pointer;
+  }
+  .gallery-item:nth-child(1) { grid-row: span 2; aspect-ratio: auto; }
+  .gallery-item .g-bg {
+    position:absolute; inset:0;
+    transition:transform .5s ease;
+  }
+  .gallery-item:hover .g-bg { transform:scale(1.08); }
+  .gallery-item .g-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 40%, rgba(10,10,10,.75));
+    display:flex; align-items:flex-end; padding:20px;
+    opacity:0; transition:opacity .4s;
+  }
+  .gallery-item:hover .g-overlay { opacity:1; }
+  .gallery-item .g-overlay span {
+    font-size:.7rem; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--gold);
+  }
+  /* Gallery color palettes */
+  .g1 .g-bg { background: linear-gradient(135deg, #2a1f3d 0%, #1a1225 100%); }
+  .g2 .g-bg { background: linear-gradient(135deg, #1e2a1a 0%, #141c10 100%); }
+  .g3 .g-bg { background: linear-gradient(135deg, #2a2218 0%, #1c1810 100%); }
+  .g4 .g-bg { background: linear-gradient(135deg, #1a1e2a 0%, #101520 100%); }
+  .g5 .g-bg { background: linear-gradient(135deg, #2a1a1e 0%, #1c1012 100%); }
+  .g6 .g-bg { background: linear-gradient(135deg, #1e1a2a 0%, #12101c 100%); }
+  .g7 .g-bg { background: linear-gradient(135deg, #2a2a1a 0%, #1c1c10 100%); }
+
+  /* Decorative dots inside gallery items */
+  .gallery-item .g-dots {
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    gap:6px; flex-wrap:wrap; width:60%; margin:0 auto;
+    align-content:center;
+  }
+  .gallery-item .g-dots span {
+    display:block; width:6px; height:6px; border-radius:50%;
+    background: var(--gold-dim); opacity:.35;
+  }
+
+  /* ========== PRICING ========== */
+  .pricing-grid {
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:24px; max-width:960px; margin:0 auto;
+  }
+  .price-card {
+    background:var(--bg-card); border:1px solid #222;
+    border-radius:var(--radius); padding:48px 32px;
+    text-align:center; position:relative;
+    transition:border-color .3s, transform .3s;
+  }
+  .price-card:hover { border-color:var(--gold-dim); transform:translateY(-4px); }
+  .price-card.featured { border-color:var(--gold-dim); }
+  .price-card.featured::before {
+    content:'Popular'; position:absolute;
+    top:-11px; left:50%; transform:translateX(-50%);
+    background:var(--gold); color:#0a0a0a;
+    font-size:.6rem; letter-spacing:.2em; text-transform:uppercase;
+    padding:4px 18px; border-radius:20px; font-weight:500;
+  }
+  .price-card h3 {
+    font-family:var(--font-display); font-size:1.3rem;
+    color:var(--text-main); margin-bottom:16px; font-weight:400;
+  }
+  .price-card .price {
+    font-family:var(--font-display); font-size:2.8rem;
+    color:var(--gold); font-weight:300;
+  }
+  .price-card .price sup { font-size:1rem; vertical-align:super; }
+  .price-card .price-note { font-size:.72rem; color:var(--text-muted); margin-bottom:28px; }
+  .price-card ul { list-style:none; margin-bottom:32px; text-align:left; }
+  .price-card ul li {
+    padding:9px 0; border-bottom:1px solid #1e1e1e;
+    font-size:.8rem; color:var(--text-muted);
+    display:flex; align-items:center; gap:10px;
+  }
+  .price-card ul li::before {
+    content:''; display:block; width:5px; height:5px;
+    border-radius:50%; background:var(--gold); flex-shrink:0;
+  }
+
+  /* ========== TESTIMONIALS ========== */
+  .testimonials-track {
+    display:flex; gap:24px; max-width:1050px; margin:0 auto;
+    overflow:hidden;
+  }
+  .testimonial-card {
+    flex:1; background:var(--bg-card); border:1px solid #1e1e1e;
+    border-radius:var(--radius); padding:40px 32px;
+    min-width:0;
+  }
+  .testimonial-card .stars { color:var(--gold); font-size:.85rem; margin-bottom:16px; letter-spacing:2px; }
+  .testimonial-card blockquote {
+    font-family:var(--font-display); font-style:italic;
+    font-size:1.08rem; color:var(--text-main);
+    line-height:1.7; margin-bottom:24px; font-weight:300;
+  }
+  .testimonial-card .author {
+    display:flex; align-items:center; gap:14px;
+  }
+  .testimonial-card .avatar {
+    width:40px; height:40px; border-radius:50%;
+    background:var(--gold-dim); display:flex;
+    align-items:center; justify-content:center;
+    font-size:.78rem; color:#0a0a0a; font-weight:500;
+  }
+  .testimonial-card .author-info { font-size:.75rem; }
+  .testimonial-card .author-name { color:var(--text-main); font-weight:400; }
+  .testimonial-card .author-date { color:var(--text-dim); }
+
+  /* ========== BOOKING SYSTEM ========== */
+  .booking-wrapper {
+    max-width:800px; margin:0 auto;
+    background:var(--bg-card); border:1px solid #222;
+    border-radius:var(--radius); overflow:hidden;
+  }
+  .booking-tabs {
+    display:flex; border-bottom:1px solid #222;
+  }
+  .booking-tab {
+    flex:1; padding:18px; text-align:center;
+    font-size:.7rem; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--text-dim); background:transparent; border:none;
+    cursor:pointer; font-family:var(--font-body);
+    transition:color .3s, background .3s;
+    position:relative;
+  }
+  .booking-tab.active { color:var(--gold); background:rgba(201,168,76,.04); }
+  .booking-tab.active::after {
+    content:''; position:absolute; bottom:0; left:0; width:100%; height:2px;
+    background:var(--gold);
+  }
+  .booking-tab:hover:not(.active) { color:var(--text-muted); }
+
+  .booking-body { padding:40px; }
+  .booking-step { display:none; }
+  .booking-step.active { display:block; animation:fadeUp .4s ease; }
+
+  .booking-label {
+    font-size:.68rem; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:14px;
+  }
+  .booking-services {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:32px;
+  }
+  .b-svc {
+    background:#111; border:1px solid #222; border-radius:8px;
+    padding:18px 12px; text-align:center; cursor:pointer;
+    transition:border-color .3s, background .3s;
+  }
+  .b-svc:hover { border-color:var(--gold-dim); }
+  .b-svc.selected { border-color:var(--gold); background:rgba(201,168,76,.06); }
+  .b-svc .b-svc-name { font-size:.78rem; color:var(--text-main); margin-bottom:4px; }
+  .b-svc .b-svc-price { font-size:.7rem; color:var(--gold); }
+
+  .calendar-grid {
+    display:grid; grid-template-columns:repeat(7,1fr); gap:6px;
+    margin-bottom:32px;
+  }
+  .cal-header {
+    font-size:.62rem; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--text-dim); text-align:center; padding:8px 0;
+  }
+  .cal-day {
+    aspect-ratio:1; display:flex; align-items:center; justify-content:center;
+    font-size:.76rem; color:var(--text-muted); cursor:pointer;
+    border-radius:6px; transition:background .2s, color .2s;
+    background:transparent; border:none; font-family:var(--font-body);
+  }
+  .cal-day:hover:not(.disabled) { background:rgba(201,168,76,.1); color:var(--gold); }
+  .cal-day.selected { background:var(--gold); color:#0a0a0a; font-weight:500; }
+  .cal-day.disabled { color:var(--text-dim); cursor:not-allowed; opacity:.4; }
+  .cal-day.today { border:1px solid var(--gold-dim); }
+
+  .time-slots {
+    display:flex; flex-wrap:wrap; gap:8px; margin-bottom:32px;
+  }
+  .t-slot {
+    background:#111; border:1px solid #222; border-radius:6px;
+    padding:10px 18px; font-size:.75rem; color:var(--text-muted);
+    cursor:pointer; transition:all .2s;
+    font-family:var(--font-body); border:1px solid #222;
+  }
+  .t-slot:hover { border-color:var(--gold-dim); color:var(--text-main); }
+  .t-slot.selected { border-color:var(--gold); background:rgba(201,168,76,.08); color:var(--gold); }
+  .t-slot.unavailable { opacity:.3; cursor:not-allowed; }
+
+  .booking-nav { display:flex; justify-content:space-between; align-items:center; margin-top:8px; }
+  .booking-summary {
+    background:#111; border-radius:8px; padding:20px 24px;
+    margin-bottom:28px; display:none;
+  }
+  .booking-summary.visible { display:block; }
+  .booking-summary .sum-row {
+    display:flex; justify-content:space-between;
+    font-size:.78rem; padding:6px 0;
+    color:var(--text-muted);
+  }
+  .booking-summary .sum-row.total {
+    border-top:1px solid #222; margin-top:8px; padding-top:12px;
+    color:var(--text-main); font-weight:400;
+  }
+  .booking-summary .sum-row.total span:last-child { color:var(--gold); }
+
+  /* Confirmation */
+  .confirm-box { text-align:center; padding:40px 0 20px; display:none; }
+  .confirm-box.visible { display:block; animation:fadeUp .4s ease; }
+  .confirm-icon {
+    width:72px; height:72px; border-radius:50%;
+    border:2px solid var(--gold); margin:0 auto 24px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.6rem; color:var(--gold);
+  }
+  .confirm-box h3 {
+    font-family:var(--font-display); font-size:1.6rem;
+    font-weight:300; margin-bottom:10px;
+  }
+  .confirm-box p { font-size:.8rem; color:var(--text-muted); }
+
+  /* ========== CONTACT ========== */
+  .contact-wrap {
+    display:grid; grid-template-columns:1fr 1fr; gap:80px;
+    max-width:1050px; margin:0 auto; align-items:start;
+  }
+  .contact-info h3 {
+    font-family:var(--font-display); font-size:1.8rem;
+    font-weight:300; margin-bottom:20px;
+  }
+  .contact-info p { font-size:.82rem; color:var(--text-muted); margin-bottom:32px; line-height:1.8; }
+  .contact-detail {
+    display:flex; align-items:center; gap:16px; margin-bottom:20px;
+  }
+  .contact-detail .cd-icon {
+    width:42px; height:42px; border-radius:50%;
+    border:1px solid #222; display:flex; align-items:center;
+    justify-content:center; font-size:.9rem; color:var(--gold);
+  }
+  .contact-detail .cd-text { font-size:.78rem; }
+  .contact-detail .cd-label { color:var(--text-dim); font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; }
+  .contact-detail .cd-value { color:var(--text-main); }
+
+  .contact-form { display:flex; flex-direction:column; gap:16px; }
+  .form-row { display:flex; gap:16px; }
+  .form-row .form-group { flex:1; }
+  .form-group { display:flex; flex-direction:column; gap:6px; }
+  .form-group label {
+    font-size:.65rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--text-dim);
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    background:#111; border:1px solid #222; border-radius:6px;
+    padding:12px 16px; color:var(--text-main);
+    font-family:var(--font-body); font-size:.8rem;
+    outline:none; transition:border-color .3s;
+    -webkit-appearance:none; appearance:none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--gold-dim); }
+  .form-group textarea { resize:vertical; min-height:110px; }
+  .form-group select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23c9a84c'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; padding-right:36px; }
+  .form-group select option { background:#1a1a1a; color:var(--text-main); }
+
+  /* ========== DIRECTION / MAP ========== */
+  .direction-section { background:var(--bg-card); }
+  .direction-inner {
+    max-width:1050px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 1.2fr; gap:60px;
+    align-items:center;
+  }
+  .direction-info h3 {
+    font-family:var(--font-display); font-size:1.8rem;
+    font-weight:300; margin-bottom:20px;
+  }
+  .direction-info p { font-size:.8rem; color:var(--text-muted); margin-bottom:28px; line-height:1.8; }
+  .dir-steps { display:flex; flex-direction:column; gap:18px; }
+  .dir-step { display:flex; gap:16px; align-items:flex-start; }
+  .dir-num {
+    width:32px; height:32px; border-radius:50%;
+    background:rgba(201,168,76,.1); border:1px solid var(--gold-dim);
+    display:flex; align-items:center; justify-content:center;
+    font-size:.72rem; color:var(--gold); flex-shrink:0; font-weight:500;
+  }
+  .dir-step-text { font-size:.78rem; color:var(--text-muted); padding-top:4px; line-height:1.7; }
+
+  .map-placeholder {
+    background:#111; border:1px solid #222; border-radius:var(--radius);
+    height:380px; position:relative; overflow:hidden;
+  }
+  .map-placeholder .map-grid {
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(201,168,76,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .map-placeholder .map-roads {
+    position:absolute; inset:0;
+  }
+  .map-placeholder .map-roads::before {
+    content:''; position:absolute;
+    top:45%; left:0; width:100%; height:2px;
+    background:rgba(201,168,76,.18);
+  }
+  .map-placeholder .map-roads::after {
+    content:''; position:absolute;
+    top:0; left:55%; width:2px; height:100%;
+    background:rgba(201,168,76,.18);
+  }
+  .map-pin {
+    position:absolute; top:42%; left:53%;
+    transform:translate(-50%, -100%);
+    width:24px; height:32px;
+  }
+  .map-pin::before {
+    content:''; position:absolute; inset:0;
+    background:var(--gold); border-radius:50% 50% 50% 0;
+    transform:rotate(-45deg);
+    box-shadow: 0 0 16px rgba(201,168,76,.4);
+    animation: pinPulse 2s ease-in-out infinite;
+  }
+  .map-pin::after {
+    content:''; position:absolute;
+    top:50%; left:50%; transform:translate(-50%,-50%) rotate(45deg);
+    width:8px; height:8px; border-radius:50%;
+    background:#0a0a0a;
+  }
+  @keyframes pinPulse {
+    0%,100% { box-shadow: 0 0 12px rgba(201,168,76,.3); }
+    50%      { box-shadow: 0 0 24px rgba(201,168,76,.5); }
+  }
+  .map-label {
+    position:absolute; top:30%; left:53%;
+    transform:translateX(-50%);
+    background:rgba(10,10,10,.85); border:1px solid var(--gold-dim);
+    border-radius:6px; padding:8px 16px;
+    font-size:.68rem; color:var(--gold); letter-spacing:.1em;
+    white-space:nowrap;
+  }
+  .map-streets {
+    position:absolute; bottom:14px; left:14px;
+    font-size:.6rem; color:var(--text-dim); letter-spacing:.05em;
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    padding:60px 48px 30px;
+    border-top:1px solid #1a1a1a;
+    text-align:center;
+  }
+  .footer-logo {
+    font-family:var(--font-display); font-size:1.3rem;
+    letter-spacing:.3em; color:var(--gold); margin-bottom:16px;
+  }
+  footer p { font-size:.7rem; color:var(--text-dim); letter-spacing:.08em; }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width:900px) {
+    .gallery-grid { grid-template-columns:repeat(3,1fr); }
+    .gallery-item:nth-child(1) { grid-row:span 1; aspect-ratio:1; }
+    .pricing-grid { grid-template-columns:1fr; max-width:380px; }
+    .contact-wrap { grid-template-columns:1fr; }
+    .direction-inner { grid-template-columns:1fr; }
+    .map-placeholder { height:260px; }
+    .booking-services { grid-template-columns:repeat(2,1fr); }
+    .testimonials-track { flex-direction:column; }
+  }
+  @media (max-width:600px) {
+    nav { padding:18px 22px; }
+    .nav-links { gap:18px; }
+    .nav-links a { font-size:.65rem; }
+    section { padding:80px 22px; }
+    .gallery-grid { grid-template-columns:repeat(2,1fr); }
+    .booking-services { grid-template-columns:1fr 1fr; }
+    .form-row { flex-direction:column; }
+    .booking-body { padding:24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">LUMIÈRE</a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li><a href="#reserva">Reservar</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Studio de Belleza & Estilo</div>
+    <h1>El arte de<br><em>la elegancia</em></h1>
+    <p class="hero-sub">Experiencias de belleza personalizadas — Turnos a medida</p>
+    <div class="hero-cta">
+      <a href="#reserva" class="btn-gold">Reservar Turno</a>
+      &nbsp;&nbsp;
+      <a href="#servicios" class="btn-outline">Ver Servicios</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-label">Lo que ofrecemos</div>
+  <h2 class="section-title">Nuestros Servicios<span class="line"></span></h2>
+  <div class="services-strip">
+    <div class="svc-card">
+      <div class="svc-icon">💅</div>
+      <h3>Nail Studio</h3>
+      <p>Manicura, gel, acrílico y diseños exclusivos</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">✂️</div>
+      <h3>Barbería</h3>
+      <p>Cortes precisos, afeitado y tratamientos</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🪮</div>
+      <h3>Peluquería</h3>
+      <p>Corte, coloración y peinados a tu estilo</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">✨</div>
+      <h3>Tratamientos</h3>
+      <p>Hidratación, keratina y cuidados especiales</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria" style="padding-top:40px;">
+  <div class="section-label">Nuestro trabajo</div>
+  <h2 class="section-title">Galería<span class="line"></span></h2>
+  <div class="gallery-grid">
+    <div class="gallery-item g1">
+      <div class="g-bg"></div>
+      <div class="g-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="g-overlay"><span>Nail Art</span></div>
+    </div>
+    <div class="gallery-item g2">
+      <div class="g-bg"></div>
+      <div class="g-dots"><span></span><span></span><span></span><span></span></div>
+      <div class="g-overlay"><span>Corte Clásico</span></div>
+    </div>
+    <div class="gallery-item g3">
+      <div class="g-bg"></div>
+      <div class="g-dots"><span></span><span></span><span></span><span></span></div>
+      <div class="g-overlay"><span>Coloración</span></div>
+    </div>
+    <div class="gallery-item g4">
+      <div class="g-bg"></div>
+      <div class="g-dots"><span></span><span></span><span></span><span></span></div>
+      <div class="g-overlay"><span>Barbería</span></div>
+    </div>
+    <div class="gallery-item g5">
+      <div class="g-bg"></div>
+      <div class="g-dots"><span></span><span></span><span></span><span></span></div>
+      <div class="g-overlay"><span>Tratamiento</span></div>
+    </div>
+    <div class="gallery-item g6">
+      <div class="g-bg"></div>
+      <div class="g-dots"><span></span><span></span><span></span><span></span></div>
+      <div class="g-overlay"><span>Gel Nails</span></div>
+    </div>
+    <div class="gallery-item g7">
+      <div class="g-bg"></div>
+      <div class="g-dots"><span></span><span></span><span></span><span></span></div>
+      <div class="g-overlay"><span>Keratina</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios">
+  <div class="section-label">Inversión</div>
+  <h2 class="section-title">Precios<span class="line"></span></h2>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h3>Básico</h3>
+      <div class="price"><sup>$</sup>8.000</div>
+      <div class="price-note">por servicio</div>
+      <ul>
+        <li>Corte de cabello</li>
+        <li>Manicura básica</li>
+        <li>Lavado y secado</li>
+        <li>Asesoramiento de estilo</li>
+      </ul>
+      <a href="#reserva" class="btn-outline">Reservar</a>
+    </div>
+    <div class="price-card featured">
+      <h3>Premium</h3>
+      <div class="price"><sup>$</sup>10.000</div>
+      <div class="price-note">por servicio</div>
+      <ul>
+        <li>Corte + coloración</li>
+        <li>Manicura gel completa</li>
+        <li>Tratamiento de cabello</li>
+        <li>Producto de salida incluido</li>
+        <li>Asesoramiento personalizado</li>
+      </ul>
+      <a href="#reserva" class="btn-gold">Reservar</a>
+    </div>
+    <div class="price-card">
+      <h3>Luxury</h3>
+      <div class="price"><sup>$</sup>15.000</div>
+      <div class="price-note">paquete completo</div>
+      <ul>
+        <li>Experiencia full day</li>
+        <li>Todos los servicios incluidos</li>
+        <li>Tratamiento spa capilar</li>
+        <li>Productos premium de regalo</li>
+        <li>Atención exclusiva 1:1</li>
+      </ul>
+      <a href="#reserva" class="btn-outline">Reservar</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+  <div class="section-label">Experiencias</div>
+  <h2 class="section-title">Lo que dicen nuestros clientes<span class="line"></span></h2>
+  <div class="testimonials-track">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>"La atención es increíble. Cada detalle está pensado para que te sientas como una reina. Vuelvo cada mes sin dudarlo."</blockquote>
+      <div class="author">
+        <div class="avatar">MG</div>
+        <div class="author-info">
+          <div class="author-name">María González</div>
+          <div class="author-date">Hace 2 semanas</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Mejor barbería que conocí. El resultado siempre supera las expectativas y el ambiente es muy exclusivo."</blockquote>
+      <div class="author">
+        <div class="avatar">CR</div>
+        <div class="author-info">
+          <div class="author-name">Carlos Rodríguez</div>
+          <div class="author-date">Hace 1 mes</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>"El tratamiento de keratina fue transformador. Mi cabello nunca se vio mejor. Profesionales de verdad."</blockquote>
+      <div class="author">
+        <div class="avatar">LP</div>
+        <div class="author-info">
+          <div class="author-name">Laura Pérez</div>
+          <div class="author-date">Hace 3 semanas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVA DE TURNO -->
+<section id="reserva">
+  <div class="section-label">Agenda</div>
+  <h2 class="section-title">Reservar Turno<span class="line"></span></h2>
+  <div class="booking-wrapper">
+    <div class="booking-tabs">
+      <button class="booking-tab active" data-step="servicio">1. Servicio</button>
+      <button class="booking-tab" data-step="fecha">2. Fecha</button>
+      <button class="booking-tab" data-step="hora">3. Hora</button>
+      <button class="booking-tab" data-step="confirmar">4. Confirmar</button>
+    </div>
+    <div class="booking-body">
+
+      <!-- STEP 1: Servicio -->
+      <div class="booking-step active" id="step-servicio">
+        <div class="booking-label">Selecciona un servicio</div>
+        <div class="booking-services" id="bookingServices">
+          <div class="b-svc" data-service="Manicura Básica" data-price="1500" onclick="selectService(this)">
+            <div class="b-svc-name">💅 Manicura Básica</div>
+            <div class="b-svc-price">$1.500</div>
+          </div>
+          <div class="b-svc" data-service="Manicura Gel" data-price="2800" onclick="selectService(this)">
+            <div class="b-svc-name">💅 Manicura Gel</div>
+            <div class="b-svc-price">$2.800</div>
+          </div>
+          <div class="b-svc" data-service="Corte de Cabello" data-price="1500" onclick="selectService(this)">
+            <div class="b-svc-name">✂️ Corte de Cabello</div>
+            <div class="b-svc-price">$8.000</div>
+          </div>
+          <div class="b-svc" data-service="Corte + Color" data-price="3200" onclick="selectService(this)">
+            <div class="b-svc-name">✂️ Corte + Color</div>
+            <div class="b-svc-price">$15.000</div>
+          </div>
+          <div class="b-svc" data-service="Barbería Clásica" data-price="1800" onclick="selectService(this)">
+            <div class="b-svc-name">🧔 Barbería Clásica</div>
+            <div class="b-svc-price">$7.000</div>
+          </div>
+          <div class="b-svc" data-service="Tratamiento Keratina" data-price="4200" onclick="selectService(this)">
+            <div class="b-svc-name">✨ Keratina</div>
+            <div class="b-svc-price">$12.000</div>
+          </div>
+        </div>
+        <div class="booking-nav">
+          <span></span>
+          <button class="btn-gold" onclick="nextStep('fecha')" id="btnNextFecha">Continuar →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Fecha -->
+      <div class="booking-step" id="step-fecha">
+        <div class="booking-label">Selecciona una fecha</div>
+        <div id="calendarContainer"></div>
+        <div class="booking-nav">
+          <button class="btn-outline" onclick="prevStep('servicio')">← Atrás</button>
+          <button class="btn-gold" onclick="nextStep('hora')">Continuar →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Hora -->
+      <div class="booking-step" id="step-hora">
+        <div class="booking-label">Selecciona un horario</div>
+        <div class="time-slots" id="timeSlots"></div>
+        <div class="booking-nav">
+          <button class="btn-outline" onclick="prevStep('fecha')">← Atrás</button>
+          <button class="btn-gold" onclick="nextStep('confirmar')">Continuar →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Confirmar -->
+      <div class="booking-step" id="step-confirmar">
+        <div class="booking-summary visible" id="bookingSummary">
+          <div class="sum-row"><span>Servicio</span><span id="sumService">—</span></div>
+          <div class="sum-row"><span>Fecha</span><span id="sumDate">—</span></div>
+          <div class="sum-row"><span>Horario</span><span id="sumTime">—</span></div>
+          <div class="sum-row total"><span>Total</span><span id="sumPrice">—</span></div>
+        </div>
+        <div style="text-align:center;">
+          <button class="btn-gold" onclick="confirmBooking()">Confirmar Reserva</button>
+        </div>
+        <div class="confirm-box" id="confirmBox">
+          <div class="confirm-icon">✓</div>
+          <h3>¡Reserva confirmada!</h3>
+          <p>Te enviaremos los detalles por correo electrónico.<br>¡Nos vemos pronto!</p>
+          <br>
+          <button class="btn-outline" onclick="resetBooking()">Nueva Reserva</button>
+        </div>
+        <div class="booking-nav" id="confirmNav">
+          <button class="btn-outline" onclick="prevStep('hora')">← Atrás</button>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-label">Hablemos</div>
+  <h2 class="section-title">Contacto<span class="line"></span></h2>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <h3>Estamos para vos</h3>
+      <p>Tiene alguna pregunta sobre nuestros servicios o desea una consulta personalizada? No dudes en escribirnos.</p>
+      <div class="contact-detail">
+        <div class="cd-icon">📍</div>
+        <div class="cd-text">
+          <div class="cd-label">Dirección</div>
+          <div class="cd-value">Av. Corrientes 1234, CABA</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="cd-icon">📞</div>
+        <div class="cd-text">
+          <div class="cd-label">Teléfono</div>
+          <div class="cd-value">+54 11 1234 5678</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="cd-icon">✉️</div>
+        <div class="cd-text">
+          <div class="cd-label">Email</div>
+          <div class="cd-value">hello@lumiere.studio</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="cd-icon">🕐</div>
+        <div class="cd-text">
+          <div class="cd-label">Horarios</div>
+          <div class="cd-value">Lun–Sáb: 9:00 – 20:00</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" placeholder="Tu nombre completo">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="tu@email.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Teléfono</label>
+        <input type="tel" placeholder="+54 11 ...">
+      </div>
+      <div class="form-group">
+        <label>Servicio de interés</label>
+        <select>
+          <option value="">Selecciona uno...</option>
+          <option>Nail Studio</option>
+          <option>Barbería</option>
+          <option>Peluquería</option>
+          <option>Tratamientos</option>
+          <option>Paquete Luxury</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensaje</label>
+        <textarea placeholder="¿En qué podemos ayudarte?"></textarea>
+      </div>
+      <button class="btn-gold" onclick="this.textContent='Enviando...'; setTimeout(()=>{ this.textContent='Mensaje enviado ✓'; this.style.background='linear-gradient(135deg,#4a8c5c,#2e6b44)'; setTimeout(()=>{ this.textContent='Enviar Mensaje'; this.style.background=''; },3000); },1200)">Enviar Mensaje</button>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECCIÓN -->
+<section id="direccion" class="direction-section">
+  <div class="direction-inner">
+    <div class="direction-info">
+      <div class="section-label" style="text-align:left;">Ubicación</div>
+      <h3>Cómo llegar<br>a nuestro studio</h3>
+      <p>Estamos ubicados en una de las arterias principales de la ciudad, de fácil acceso en transporte público y con estacionamiento disponible en los alrededores.</p>
+      <div class="dir-steps">
+        <div class="dir-step">
+          <div class="dir-num">1</div>
+          <div class="dir-step-text">Toma la línea <strong style="color:var(--gold)">D</strong> de subte hasta la estación <strong style="color:var(--text-main)">Callao</strong></div>
+        </div>
+        <div class="dir-step">
+          <div class="dir-num">2</div>
+          <div class="dir-step-text">Salí por la salida principal y caminá por <strong style="color:var(--text-main)">Av. Corrientes</strong> hacia el este</div>
+        </div>
+        <div class="dir-step">
+          <div class="dir-num">3</div>
+          <div class="dir-step-text">El local está a <strong style="color:var(--gold)">2 cuadras</strong>, buscá el cartel dorado en la entrada del edificio</div>
+        </div>
+        <div class="dir-step">
+          <div class="dir-num">4</div>
+          <div class="dir-step-text">Entrá al edificio y subís al <strong style="color:var(--gold)">piso 3</strong>, oficina A</div>
+        </div>
+      </div>
+    </div>
+    <div class="map-placeholder">
+      <div class="map-grid"></div>
+      <div class="map-roads"></div>
+      <div class="map-label">📍 LUMIÈRE Studio</div>
+      <div class="map-pin"></div>
+      <div class="map-streets">Av. Corrientes · Callao · Paraguay</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LUMIÈRE</div>
+  <p>© 2026 Lumière Studio. Todos los derechos reservados.</p>
+  <p style="margin-top:8px; opacity:.5;">Diseñado con elegancia para tu bienestar</p>
+</footer>
+
+<script>
+// ===== NAV SCROLL =====
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ===== BOOKING STATE =====
+let booking = { service:null, price:null, date:null, time:null };
+
+// ===== SELECT SERVICE =====
+function selectService(el) {
+  document.querySelectorAll('.b-svc').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  booking.service = el.dataset.service;
+  booking.price = el.dataset.price;
+}
+
+// ===== CALENDAR =====
+function renderCalendar() {
+  const container = document.getElementById('calendarContainer');
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+  const firstDay = new Date(year, month, 1).getDay();
+  const today = now.getDate();
+  const monthNames = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+
+  let html = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+    <span style="font-family:var(--font-display);font-size:1.1rem;color:var(--text-main);">${monthNames[month]} ${year}</span>
+  </div>
+  <div class="calendar-grid">`;
+
+  ['Dom','Lun','Mar','Mir','Jue','Vie','Sáb'].forEach(d => {
+    html += `<div class="cal-header">${d}</div>`;
+  });
+
+  for(let i=0; i<firstDay; i++) html += `<div class="cal-day disabled"></div>`;
+
+  for(let d=1; d<=daysInMonth; d++) {
+    const isPast = d < today;
+    const isToday = d === today;
+    const isSun = new Date(year, month, d).getDay() === 0;
+    let cls = 'cal-day';
+    if(isPast || isSun) cls += ' disabled';
+    if(isToday) cls += ' today';
+    html += `<button class="${cls}" onclick="selectDate(this,${d})">${d}</button>`;
+  }
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function selectDate(el, day) {
+  document.querySelectorAll('.cal-day').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  const now = new Date();
+  booking.date = new Date(now.getFullYear(), now.getMonth(), day);
+}
+
+// ===== TIME SLOTS =====
+function renderTimeSlots() {
+  const slots = ['09:00','09:45','10:30','11:15','12:00','13:00','14:00','14:45','15:30','16:15','17:00','17:45','18:30','19:15'];
+  const unavailable = [2, 5, 8, 11]; // random unavailable
+  let html = '';
+  slots.forEach((t,i) => {
+    const cls = unavailable.includes(i) ? 'unavailable' : '';
+    html += `<button class="t-slot ${cls}" onclick="selectTime(this,'${t}')">${t}</button>`;
+  });
+  document.getElementById('timeSlots').innerHTML = html;
+}
+
+function selectTime(el, time) {
+  if(el.classList.contains('unavailable')) return;
+  document.querySelectorAll('.t-slot').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  booking.time = time;
+}
+
+// ===== NAVIGATION =====
+function nextStep(step) {
+  if(step==='fecha' && !booking.service) return;
+  if(step==='hora' && !booking.date) return;
+  if(step==='confirmar' && !booking.time) return;
+  showStep(step);
+}
+
+function prevStep(step) { showStep(step); }
+
+function showStep(step) {
+  document.querySelectorAll('.booking-step').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.booking-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('step-'+step).classList.add('active');
+  document.querySelector(`[data-step="${step}"]`).classList.add('active');
+
+  if(step==='fecha') renderCalendar();
+  if(step==='hora') renderTimeSlots();
+  if(step==='confirmar') updateSummary();
+}
+
+function updateSummary() {
+  document.getElementById('sumService').textContent = booking.service || '—';
+  document.getElementById('sumDate').textContent = booking.date
+    ? booking.date.toLocaleDateString('es-AR', {weekday:'long', day:'numeric', month:'long'})
+    : '—';
+  document.getElementById('sumTime').textContent = booking.time || '—';
+  document.getElementById('sumPrice').textContent = booking.price ? '$'+Number(booking.price).toLocaleString('es-AR') : '—';
+  document.getElementById('confirmBox').classList.remove('visible');
+  document.getElementById('confirmNav').style.display='flex';
+}
+
+function confirmBooking() {
+  document.getElementById('confirmBox').classList.add('visible');
+  document.getElementById('confirmNav').style.display='none';
+  document.querySelector('#step-confirmar .btn-gold').style.display='none';
+  document.querySelector('.booking-summary').style.display='none';
+}
+
+function resetBooking() {
+  booking = { service:null, price:null, date:null, time:null };
+  document.querySelectorAll('.b-svc').forEach(e => e.classList.remove('selected'));
+  document.getElementById('confirmBox').classList.remove('visible');
+  document.getElementById('confirmNav').style.display='flex';
+  document.querySelector('#step-confirmar .btn-gold').style.display='inline-block';
+  document.querySelector('.booking-summary').style.display='block';
+  showStep('servicio');
+}
+
+// ===== SMOOTH NAV LINKS =====
+document.querySelectorAll('.nav-links a, .btn-gold[href], .btn-outline[href]').forEach(a => {
+  a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
+    if(href && href.startsWith('#')) {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if(target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
